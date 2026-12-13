@@ -146,6 +146,10 @@ class Mfm extends InheritedWidget {
   /// See [Text.maxLines]
   final int? maxLines;
 
+  /// render lines starting with `- `, `+ ` or `1. ` as lists.
+  /// Misskey does not support these syntax, so it is disabled by default.
+  final bool enableListSyntax;
+
   /// Markup Language for Misskey Sample.
   const Mfm({
     super.key,
@@ -180,6 +184,7 @@ class Mfm extends InheritedWidget {
     this.defaultBorderColor = Colors.purpleAccent,
     this.overflow,
     this.maxLines,
+    this.enableListSyntax = false,
   })  : assert(
           (mfmText != null && mfmNode == null) ||
               (mfmText == null || mfmNode != null),
@@ -209,7 +214,8 @@ class Mfm extends InheritedWidget {
         oldWidget.hashtagTap != hashtagTap ||
         oldWidget.linkTap != linkTap ||
         oldWidget.defaultBorderColor != defaultBorderColor ||
-        oldWidget.isUseAnimation != isUseAnimation;
+        oldWidget.isUseAnimation != isUseAnimation ||
+        oldWidget.enableListSyntax != enableListSyntax;
   }
 
   /// provides root MFM Widget

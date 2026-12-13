@@ -8,11 +8,15 @@ class MfmElementWidget extends StatefulWidget {
   final TextStyle? style;
   final int depth;
 
+  /// whether [nodes] start at the beginning of a line, so can contain lists.
+  final bool isBlockContext;
+
   const MfmElementWidget({
     super.key,
     required this.nodes,
     required this.style,
     required this.depth,
+    this.isBlockContext = false,
   });
 
   @override
@@ -34,7 +38,8 @@ class MfmElementWidgetState extends State<MfmElementWidget> {
         nodes: widget.nodes ?? [],
         style: widget.style,
         context: context,
-        depth: widget.depth);
+        depth: widget.depth,
+        isBlockContext: widget.isBlockContext);
 
     return Text.rich(
       inlineSpan!,

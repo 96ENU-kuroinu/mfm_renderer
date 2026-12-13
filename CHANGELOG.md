@@ -1,3 +1,8 @@
+## Unreleased
+
+- Add `Mfm.enableListSyntax` to render bullet and numbered lists. Disabled by
+  default because Misskey does not support the syntax.
+
 ## 1.0.11+2
 
 - Fix nested `$[spin ]` not matching Misskey. CSS defaults to

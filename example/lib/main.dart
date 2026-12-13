@@ -33,7 +33,8 @@ class MfmRenderingExample extends StatefulWidget {
 }
 
 class MfmRenderingExampleState extends State<MfmRenderingExample> {
-  final textController = TextEditingController();
+  final textController = TextEditingController(
+      text: "- apple\n- banana\n  - nested item\n1. first\n1. second");
   Map<String, String> emojiList = {};
   final focusNode = FocusNode();
 
@@ -106,6 +107,7 @@ class MfmRenderingExampleState extends State<MfmRenderingExample> {
                 padding: const EdgeInsets.all(10),
                 child: Mfm(
                   mfmText: textController.text,
+                  enableListSyntax: true,
                   emojiBuilder: (context, emoji, style) {
                     final emojiData = emojiList[emoji];
                     if (emojiData == null) {

@@ -7,6 +7,7 @@ import 'package:mfm/src/mfm_align_scope.dart';
 import 'package:mfm/src/mfm_default_search_widget.dart';
 import 'package:mfm/src/mfm_element_widget.dart';
 import 'package:mfm/src/mfm_fn_span.dart';
+import 'package:mfm/src/mfm_list.dart';
 
 Widget _defaultEmojiBuilder(
         BuildContext context, String emojiName, TextStyle? style) =>
@@ -88,6 +89,7 @@ class MfmInlineSpan extends TextSpan {
   final List<MfmNode>? nodes;
   final BuildContext context;
   final int depth;
+  final bool isBlockContext;
 
   late final List<InlineSpan> _children;
 
@@ -96,16 +98,28 @@ class MfmInlineSpan extends TextSpan {
     required super.style,
     required this.context,
     required this.depth,
+    this.isBlockContext = false,
     super.recognizer,
   }) {
     _children = buildChildren();
   }
 
   List<InlineSpan> buildChildren() {
+    final List<Object> items =
+        isBlockContext && Mfm.of(context).enableListSyntax
+            ? splitMfmList(nodes ?? [])
+            : nodes ?? [];
+
     return [
       if (depth == 0) ...Mfm.of(context).prefixSpan,
-      for (final node in nodes ?? [])
-        if (node is MfmText)
+      for (final node in items)
+        if (node is MfmListItem)
+          WidgetSpan(
+            alignment: PlaceholderAlignment.baseline,
+            baseline: TextBaseline.alphabetic,
+            child: MfmListItemWidget(item: node, style: style, depth: depth),
+          )
+        else if (node is MfmText)
           TextSpan(
             text: Mfm.of(context).isNyaize
                 ? node.text.nyaize
@@ -123,6 +137,7 @@ class MfmInlineSpan extends TextSpan {
                     nodes: node.children,
                     style: style,
                     depth: depth + 1,
+                    isBlockContext: true,
                   )),
             ),
           )
@@ -195,6 +210,7 @@ class MfmInlineSpan extends TextSpan {
                 nodes: node.children,
                 style: style,
                 depth: depth + 1,
+                isBlockContext: true,
               ),
             ),
           )
@@ -253,7 +269,7 @@ class MfmInlineSpan extends TextSpan {
               alignment: PlaceholderAlignment.baseline,
               baseline: TextBaseline.alphabetic,
               child: MfmElementWidget(
-                nodes: node.children,
+                nodes: (node as MfmNode).children,
                 style: style,
                 depth: depth + 1,
               )),

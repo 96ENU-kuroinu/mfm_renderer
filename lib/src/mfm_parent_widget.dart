@@ -49,6 +49,7 @@ class MfmParentWidgetState extends State<MfmParentWidget> {
                 nodes: actualNode,
                 style: style,
                 depth: 0,
+                isBlockContext: true,
               ),
             ),
           ]),

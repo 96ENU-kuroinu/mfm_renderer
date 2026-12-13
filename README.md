@@ -31,6 +31,9 @@ This package supports these MFM syntaxes.
   - `$[rainbow]` `$[shake]` `$[jelly]` `$[twitch]` `$[bounce]` `$[jump]` `$[spin]` and `$[spakle]`
 - Nyaize these items (such as `なんなん` to `にゃんにゃん`) if you want.
 - Inline Border `$[border]`
+- Lists (opt-in, set `enableListSyntax: true`)
+  - `- ` / `+ ` become bullet items and `1. ` becomes a numbered item. Two leading spaces (a tab counts as four) make one level of nesting. Numbers are reassigned from the first one.
+  - Misskey does not support this syntax, so other clients show the markers as they are.
 
 ## Getting started
 
